@@ -1,0 +1,5 @@
+# Course Goals for STAT 318 {.unnumbered}
+
+STAT 318 is an introduction to .... By the end of the course, you will:
+
+- Understand 
