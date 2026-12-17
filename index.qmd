@@ -1,5 +1,26 @@
 # Course Goals for STAT 318 {.unnumbered}
 
-STAT 318 is an introduction to .... By the end of the course, you will:
+STAT 318 is an introduction to basic statistical analysis methods used by data professionals. By the end of the course, you will:
 
-- Understand 
+- Be able to make basic statistical inferences from a data set
+
+- Be able to fit and interpret a simple linear regression model
+
+- Be able to fit and interpret a multiple linear regression model
+
+- Be able to fit and interpret a one-way ANOVA model
+
+- Be able to fit and interpret a two-way ANOVA model
+
+- Use advanced statistical methods to compare proportions
+
+
+  ```{r}
+  #| eval: true
+  #| include: false
+
+  quarto::quarto_render(input="syllabus spring 2027.qmd")
+  file.copy("syllabus spring 2027.html","docs/")
+  file.copy("syllabus-spring-2027.pdf","docs/")
+  file.copy("syllabus spring 2027_files","docs/",recursive=TRUE)
+  ```

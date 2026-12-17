@@ -1,2 +1,695 @@
 # Introduction and Review
 
+The goal of statistical inference is to use an observed data set to draw conclusions about a larger population. To explore what ths means, let's consider an example.
+
+Each of you have a pig die, from the game Pass the Pigs. When tossed, pig dice have 6 possible outcomes, just like regular six-sided dice:
+
+- Dot up sider: pig lies on its left side
+- Dot down sider: pig lies on its right side
+- Trotter: pig stands on all fours
+- Razorback: pig lies on its spine, with feet skyward
+- Snouter: pig balances on front two legs and snout
+- Leaning jowler: pig balances on front left leg, snout, and left ear
+
+We want to know if the six outcomes are all equally likely, as they are in regular (fair) six-sided dice.
+
+In this case, the larger population to which we wish to draw inference is:
+
+\
+
+We'll each collect data by rolling the pig die. Roll your die 20 times, and record the number of times you observed each outcome.
+
+| Dot Up | Dot Down | Trotter | Razorback | Snouter | Leaning Jowler |
+|--------|----------|---------|-----------|---------|----------------|
+|        |          |         |           |         |                |
+|        |          |         |           |         |                |
+|        |          |         |           |         |                |
+
+Each of you have your own observed data set. Let's first consider whether the pig landed dot up or not. Find the proportion of outcomes in which the pig landed dot up in your data set. Add your proportion to the dotplot circulating through the room.
+
+\
+\
+
+\newpage
+
+Here's what happened when I tossed the pig 20 times:
+
+| Dot Up | Dot Down | Trotter | Razorback | Snouter | Leaning Jowler |
+|--------|----------|---------|-----------|---------|----------------|
+|        |          |         |           |         |                |
+|        |          |         |           |         |                |
+|        |          |         |           |         |                |
+
+There are a couple of ways we could think about the **random variable** of interest here. 
+
+:::callout-tip
+# Definition: Random variable
+
+A **random variable** is a numerical measurement of the outcome of a random event.
+
+:::
+
+We could define
+
+\
+\
+\
+\
+\
+\
+\
+\
+
+Both of these definitions are valid, and will lead to the same conclusion. These are **discrete** random variables, as they can both only take on a countable set of possible outcomes. In contrast, **continuous** random variables can take on an uncountable set of possible outcomes. The type of random variable will dictate our analysis approach, as we see throughout the semester.
+
+In either case, a random variable can (should!) be defined before the data are collected. We didn't need to see our specific data set, to know what we care about collecting, and what outcome can be used to answer our research question.
+
+Once we have the data, we've got an **observed value** of the random variable.
+
+\
+\
+\
+\
+\
+\
+\
+
+It's this observed value that we'll use to draw conclusions about our larger population.
+
+\newpage
+
+Let's go back to my data, and add it to the dot plot. What do you notice about this plot?
+
+\
+\
+\
+\
+\
+\
+
+What does this plot represent?
+
+\
+\
+\
+\
+\
+\
+
+Anytime we wish to draw inferences to a larger population, we need to understand the behavior of the **statistic** we're using to summarize the outcome of our random variable. Basically, we need to characterize the variability inherent to the random process, and the resulting summary statistic. 
+
+The dotplot we've collectively created is an estimate of the underlying **sampling distribution** of our summary statistic.
+
+:::callout-tip
+# Definition: Sampling distribution
+
+The **sampling distribution** is the probability distribution for the summary statistic. It characterizes the values the statistic can take on, and how likely it is to do so.
+
+:::
+
+The sampling distribution is what allows us to do statistical inference. Based on the variability inherent to our random process/summary statistic (i.e., the variance of the sampling distribution), we can make statements about:
+
+- how unusual our observed data set is, based on what we expect to see under particular assumptions (i.e., hypothesis testing)
+
+- plausible values for a population characteristic (i.e., confidence intervals)
+
+Sampling distributions depend on the distribution of the underlying population, as well as the summary statistic we're using. 
+
+\newpage
+
+You've already seen sampling distributions in STAT 218/380.
+
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+
+Based on the estimated sampling distribution we've just constructed, we can say
+
+\
+\
+\
+\
+
+
+The statement we've just made attempts to draw conclusions about a **parameter** associated with the distribution of the larger population.
+
+::: callout-tip
+# Definition: Parameter
+
+A **parameter** is a underlying numerical characteristic of a population or model. In STAT 318, we will consider parameters to be fixed, unknown constants.
+
+:::
+
+\
+\
+\
+\
+\
+\
+\
+
+Throughout the semester, we'll be using observed data to calculate point and interval estimates of parameters and functions of parameters. We'll also be using observed data to ask yes/no questions about parameters or functions of parameters (i.e., carry out hypothesis tests).
+
+\newpage
+
+Let's consider our original question: when tossing a pig die, are the six possible outcomes are all equally likely as they are in regular (fair) six-sided dice. This is a yes/no question we can answer using hypothesis testing.
+
+- Null hypothesis:
+
+\
+\
+\
+
+- Alternative hypothesis:
+
+\
+\
+\
+
+To decide between these two competing claims, we need to see how unusual/weird/contradictory/incompatible our observed data are with the null hypothesis.
+
+Let's consider what we'd expect to see if the outcomes are all equally likely.
+
+\
+\
+\
+\
+\
+
+Again, here's my data:
+
+| Dot Up | Dot Down | Trotter | Razorback | Snouter | Leaning Jowler |
+|--------|----------|---------|-----------|---------|----------------|
+|        |          |         |           |         |                |
+|        |          |         |           |         |                |
+
+How different is my data set from what we'd expect under the null? How could we figure this out?
+
+\
+\
+\
+
+\newpage
+
+What else could we try?
+
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+
+But now how do we decide if this is unusual? We need the sampling distribution of
+
+\
+\
+\
+\
+
+Most of the time this semester (all of the time?), we'll be using approximate sampling distributions, based on underlying theory like the Central Limit Theorem. We know the CLT won't kick in here--why?
+
+\
+\
+\
+\
+\
+
+It turns out that, if our sample size is big enough
+
+\
+\
+\
+\
+\
+
+and we can use the $\chi^2$-distribution to assess how unusual my observed data are if all six outcomes really are equally likely.
+
+\newpage
+
+We can do this in R:
+
+```{r}
+my.pig<-c(3,9,1,6,1,0)
+chisq.test(my.pig,p=c(1/6, 1/6, 1/6, 1/6, 1/6, 1/6))
+```
+
+First, where is that p-value coming from?
+
+\
+\
+\
+\
+
+```{r}
+pval<-pchisq(18.4, df=5,lower.tail=FALSE)
+pval
+```
+
+Second, what is that warning telling us?
+
+\
+\
+\
+
+Let's try something else:
+
+```{r}
+my.pig<-c(3,9,1,6,1,0)
+chisq.test(my.pig,p=c(1/6, 1/6, 1/6, 1/6, 1/6, 1/6),simulate.p.value=TRUE,B=1000)
+```
+
+## Review: Inference for One and Two Proportions
+
+In STAT 218/380, you considered scenarios in which one or two variables were measured on each unit in population, and each variable could take on only two possible outcomes.
+
+\
+\
+\
+\
+\
+\
+
+### Inference for one proportion
+
+In this situation, only one variable is measured on each unit. We're interested in inference about $p$, the probability of observing a success. There are assumptions we have to make for every statistical analysis method. Here, the assumptions we have to make are:
+
+- Each unit results in success or failure
+- The probability of success does not change from unit to unit
+- Units are independent
+
+If we have a larger enough sample size, the Central Limit Theorem will hold, and we can use the CLT to get the sampling distribution of $\hat p$, the sample proportion of successes in our observed data.
+
+::: callout-tip
+# Approximate sampling distribution of $\hat p$
+
+If we have a large enough sample size (rule of thumb: at least 10 expected successes and 10 expected failures), the distribution of $\hat p$ will be approximately normal with mean $p$ and variance $\frac{p(1-p)}{n}$.
+
+\
+\
+\
+\
+:::
+
+This means we could use the normal distribution to construct hypothesis tests and confidence intervals about $p$. 
+\newpage
+
+**Example**: In May 2021, YouGov surveyed 4839 adult UK residents and asked them whether they think aliens exist. We want to assess whether more than 25% of UK residents believe aliens do not exist. The survey found that 1403 of those surveyed do not believe aliens exist.
+
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+
+Now let's find a confidence interval for the true proportion of UK residents that believe aliens do exist. Of the 4839 residents surveyed, 2420 said they believe in their existence (1016 respondents said they didn't know).
+
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+
+\newpage
+
+We can also do this in R. For the test:
+
+```{r}
+prop.test(x=1403,n=4839,p=0.25,alternative="greater",correct=FALSE)
+```
+
+\
+\
+\
+\
+\
+
+
+For the confidence interval:
+
+```{r}
+prop.test(x=2420,n=4839,conf.level=0.95)
+```
+
+\newpage
+
+### Inference for the difference in proportions
+
+We now move to reviewing situations in which two categorical variables are measured on each unit in the sample, and each variable has two possible values. In cases like these, one variable is typically considered the response and the other is considered explanatory. If this is the scenario, the explanatory variable may be randomly assigned or it may be merely observed. The two possible values of the explanatory variable lead to two groups, and we're interested in comparing the population proportions that arise from these two groups. We'll focus on the function of parameters $p_1 - p_2$, and we'll base our inference off the natural estimator $\hat p_1 - \hat p_2$.
+
+As with a single proportion, there are assumptions we have to make to carry out analysis. Here, the assumptions we have to make are:
+
+- Independence both within and between groups. This is typically accomplished by random sampling and/or random assignment.
+- Each unit results in success or failure
+- The probability of success does not change from unit to unit within the same group
+
+If we have a larger enough sample size, the Central Limit Theorem will again hold, and we can use the CLT to get the sampling distribution of $\hat p_1 - \hat p_2$, the observed difference in sample proportions of success.
+
+::: callout-tip
+# Approximate sampling distribution of $\hat p_1 - \hat p_2$
+
+If we have a large enough sample size (rule of thumb: at least 10 expected successes and 10 expected failures **in each group**), the distribution of $\hat p_1 - \hat p_2$ will be approximately normal with mean $p_1 - p_2$ and variance
+
+$$
+\frac{p_1(1-p_1)}{n_1} + \frac{p_2(1-p_2)}{n_2}
+$$
+
+\
+\
+\
+\
+\
+\
+:::
+
+Again, we can use the normal distribution to construct hypothesis tests and confidence intervals about $p_1 - p_2$.
+
+\newpage
+
+**Example**: A 2021 study in Burkina Faso randomized 450 children to either receive the malaria vaccine or a control vaccine. 89 of 292 malaria vaccine and 106 out of 147
+control vaccine children contracted malaria within 12 months after the treatment. Is the malaria vaccine effective at reducing the proportion of children who contract the disease?
+
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+
+Now let's find a confidence interval for the difference in proportion contracting malaria between vaccine recipients and control recipients.
+
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+
+\newpage
+
+We can also do this in R, again using `prop.test`. For the test:
+
+```{r}
+prop.test(x=c(89,106),n=c(292,147),alternative="less",correct=FALSE)
+```
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+
+For the confidence interval:
+
+```{r}
+prop.test(x=c(89,106),n=c(292,147),conf.level=0.99,correct=FALSE)
+```
+
+
+## Review: Inference for One and Two Means
+
+The other main inference topic in STAT 218/380 involves the situation in which a quantitative (numeric) response is measured on units in the sample. In those courses, you considered situations in which a single response was collected. You also explored scenarios in which a single categorical explanatory variable with two possible values was recorded/assigned, and a numerical response was observed.
+
+\
+\
+\
+\
+\
+
+
+
+### Inference for one mean
+
+In this situation, the parameter of interest is the mean ($\mu$) of the population, and the natural estimator is the sample mean, $\bar X$. Again, we'll appeal to the Central Limit Theorem to get the sampling distribution of $\bar X$.
+
+:::callout-tip
+# Sampling distribution of $\bar X$ (CLT)
+
+Suppose we have a sample of $n$ independent observations from a population with mean $\mu$ and variance $\sigma^2$. If $n$ is sufficiently large, $\bar X$ will be approximately normally distributed with mean $\mu$ and variance $\frac{\sigma^2}{n}$
+
+\
+\
+\
+\
+
+:::
+
+This presents a few complications:
+
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+
+The natural fix is to use $S^2$ (the sample variance) in place of $\sigma^2$, but then
+
+\
+\
+\
+\
+
+Instead, we'll use the $t$ distribution, which has heavier tails than the normal.
+
+**Example**: The Lincoln Marathon is the 51st largest marathon in the US, and is a qualifier for the Boston Marathon. From 2003 to 2019, the average finish time was 253.25 minutes (4 hours, 13 minutes, 15 seconds). The race was not run in 2020. We want to see if the break lead to a different mean finish time in 2021. We'll take a random sample of 50 finishers from the 2021 race. The entire 2021 data set is in `marathon2021.csv`.
+
+We'll start by taking the sample of 50 times, and exploring the data.
+
+```{r}
+#| warning: false
+
+library(ggplot2)
+marathon<-read.csv("marathon2021.csv",header=TRUE)
+
+head(marathon)
+
+n<-50
+
+set.seed(1987263)
+mar.sample<-sample(marathon$Tmin,size=n,replace=FALSE)
+
+head(mar.sample)
+
+mean(mar.sample)
+sd(mar.sample)
+
+mar.data<-as.data.frame(mar.sample)
+
+times.dot<-ggplot(mar.data, aes(mar.sample)) + geom_dotplot()
+
+times.dot
+```
+
+\
+\
+
+\newpage
+
+Let's test whether the mean time changed in 2021.
+
+\
+\
+\
+\
+\
+\
+\
+\
+\
+
+And find a confidence interval for the mean finishing time in 2021.
+
+\
+\
+\
+\
+\
+\
+\
+\
+\
+
+We can also use R to do this:
+
+```{r}
+t.test(mar.sample,mu=253.25)
+```
+
+\newpage
+
+### Inference for the difference in means
+
+We now extend the methods for a single mean to differences in population means that come from two groups. Specifically, we're interested in the function of parameters $\mu_1 - \mu_2$, and we'll base our inference off the natural estimator $\bar X_1 - \bar X_2$.
+
+Just like with single means, we need to check conditions to determine whether we can the $t$-distribution to construct tests and form confidence intervals for the difference in means.
+
+- Independence--both between and within groups
+- Check normality of each group separately (basically checking for extreme outliers)
+- If these are both met, then the variance of $\bar x_1 - \bar x_2$ is $\frac{\sigma_1^2}{n_1} + \frac{\sigma^2_2}{n_2}$ with $df =$ really complicated (you'll see we get non-integers in R--it's doing the complicated calculation). We'll use $\min(n_1-1, n_2-1)$ if we're not using R. We won't know $\sigma^2_1$ and $\sigma_2^2$, so we'll approximate the variance using $\frac{s_1^2}{n_1} + \frac{s^2_2}{n_2}$.
+
+**Example**: The data set `SleepStudy.csv` contains data on 253 students who did skills tests to measure cognitive function, completed a survey about attitude and habits, and kept a sleep diary. The data were reported in Onyper, et al. (2012). There are lots of different potential variables to consider. The data set includes:
+
+- Gender: 1=male, 0=female
+- ClassYear: Year in school, 1=first year, $\dots$, 4=senior
+- LarkOwl: Early riser or night owl? Lark, Neither, or Owl
+- NumEarlyClass: Number of classes per week before 9 am
+- EarlyClass: Indicator for any early classes
+- GPA: Grade point average (0-4 scale)
+- ClassesMissed: Number of classes missed in a semester
+- CognitionZScore: Z-score on a test of cognitive skills
+- PoorSleepQuality: Measure of sleep quality (higher values are poorer sleep)
+- DepressionScore: Measure of degree of depression
+- AnxietyScore: Measure of amount of anxiety
+- StressScore: Measure of amount of stress
+- DepressionStatus: Coded depression score: normal, moderate, or severe
+- AnxietyStatus: Coded anxiety score: normal, moderate, or severe
+- Stress: Coded stress score: normal or high
+- DASScore: Combined score for depression, anxiety, and stress
+- Happiness: Measure of degree of happiness
+- AlcoholUse: Self-reported: Abstain, light, moderate, or heavy
+- Drinks: Number of alcoholic drinks per week
+- WeekdayBed: Average weekday bedtime (24.0 = midnight)
+- WeekdayRise: Average weekday rise time (8.0 = 8 am)
+- WeekdaySleep: Average hours of sleep on weekdays
+- WeekendBed: Average weekend bedtime (24.0 = midnight)
+- WeekendRise: Average weekend rise time (8.0 = 8 am)
+- WeekendSleep: Average hours of sleep on weekends
+- AverageSleep: Average hours of sleep for all days
+- AllNighter: Had an all-nighter this semester? 1=yes, 0=no
+
+Let's consider the variables GPA and stress (coded normal or high). We'd like to know if there is convincing evidence that those with high stress levels have a different mean GPA than those with normal stress levels.
+
+\
+\
+\
+\
+\
+\
+\
+
+```{r}
+sleep<-read.csv("SleepStudy.csv",header=TRUE)
+
+#Those with normal stress#
+summary(sleep$GPA[sleep$Stress=="normal"])
+
+sum(with(sleep,Stress=="normal"))
+sd(sleep$GPA[sleep$Stress=="normal"])
+
+#Those with high stress#
+summary(sleep$GPA[sleep$Stress=="high"])
+
+sum(with(sleep,Stress=="high"))
+sd(sleep$GPA[sleep$Stress=="high"])
+
+dotplot<-ggplot(sleep, aes(GPA)) + geom_dotplot(aes(color=Stress)) + facet_grid(~Stress)
+
+dotplot
+```
+
+\
+\
+\
+\
+\
+\
+
+\newpage
+
+In R, we can carry out this test very easily:
+
+```{r}
+t.test(GPA~Stress,data=sleep)
+```
+
+We can also use the `subset` function to restrict our attention to a specific value of another variable. For example, suppose we want to determine whether average hours of weekday sleep (WeekdaySleep) differs between those who have at least one early class and those who do not (EarlyClass; 0=no; 1=yes). However, we want to restrict our attention only to those who consider themselves Night Owls (LarkOwl=Owl). We could do this with:
+
+```{r}
+sleep2<-subset(sleep,LarkOwl=='Owl')
+
+head(sleep2)
+
+t.test(WeekdaySleep~EarlyClass, data=sleep2)
+
+```
+
+\newpage
+
+**Example**: In a Stroop test, words of color are shown printed in a color that does not correspond to the word. For example, BLUE is written in orange letters. Subjects are asked to say the color of the letters, not the word. A researcher is interested in whether listening to music affects the time it takes people to complete a Stroop test. The researcher had 38 subjects take the test while listening to music and then again without music (the order was randomly determined). The results, time in seconds for 25 words, are the file `StroopMusic.csv`.
+
+```{r}
+stroop<-read.csv("StroopMusic.csv",header=TRUE)
+head(stroop)
+```
+
+What's different here? How should we proceed?

@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -75,6 +110,35 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
@@ -132,8 +196,23 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#review-inference-for-one-and-two-proportions" id="toc-review-inference-for-one-and-two-proportions" class="nav-link active" data-scroll-target="#review-inference-for-one-and-two-proportions"><span class="header-section-number">1.1</span> Review: Inference for One and Two Proportions</a>
+  <ul class="collapse">
+  <li><a href="#inference-for-one-proportion" id="toc-inference-for-one-proportion" class="nav-link" data-scroll-target="#inference-for-one-proportion"><span class="header-section-number">1.1.1</span> Inference for one proportion</a></li>
+  <li><a href="#inference-for-the-difference-in-proportions" id="toc-inference-for-the-difference-in-proportions" class="nav-link" data-scroll-target="#inference-for-the-difference-in-proportions"><span class="header-section-number">1.1.2</span> Inference for the difference in proportions</a></li>
+  </ul></li>
+  <li><a href="#review-inference-for-one-and-two-means" id="toc-review-inference-for-one-and-two-means" class="nav-link" data-scroll-target="#review-inference-for-one-and-two-means"><span class="header-section-number">1.2</span> Review: Inference for One and Two Means</a>
+  <ul class="collapse">
+  <li><a href="#inference-for-one-mean" id="toc-inference-for-one-mean" class="nav-link" data-scroll-target="#inference-for-one-mean"><span class="header-section-number">1.2.1</span> Inference for one mean</a></li>
+  <li><a href="#inference-for-the-difference-in-means" id="toc-inference-for-the-difference-in-means" class="nav-link" data-scroll-target="#inference-for-the-difference-in-means"><span class="header-section-number">1.2.2</span> Inference for the difference in means</a></li>
+  </ul></li>
+  </ul>
+</nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -157,8 +236,948 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<p>The goal of statistical inference is to use an observed data set to draw conclusions about a larger population. To explore what ths means, let’s consider an example.</p>
+<p>Each of you have a pig die, from the game Pass the Pigs. When tossed, pig dice have 6 possible outcomes, just like regular six-sided dice:</p>
+<ul>
+<li>Dot up sider: pig lies on its left side</li>
+<li>Dot down sider: pig lies on its right side</li>
+<li>Trotter: pig stands on all fours</li>
+<li>Razorback: pig lies on its spine, with feet skyward</li>
+<li>Snouter: pig balances on front two legs and snout</li>
+<li>Leaning jowler: pig balances on front left leg, snout, and left ear</li>
+</ul>
+<p>We want to know if the six outcomes are all equally likely, as they are in regular (fair) six-sided dice.</p>
+<p>In this case, the larger population to which we wish to draw inference is:</p>
+<p><br>
+</p>
+<p>We’ll each collect data by rolling the pig die. Roll your die 20 times, and record the number of times you observed each outcome.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Dot Up</th>
+<th>Dot Down</th>
+<th>Trotter</th>
+<th>Razorback</th>
+<th>Snouter</th>
+<th>Leaning Jowler</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Each of you have your own observed data set. Let’s first consider whether the pig landed dot up or not. Find the proportion of outcomes in which the pig landed dot up in your data set. Add your proportion to the dotplot circulating through the room.</p>
+<p><br>
+<br>
+</p>
+<div style="page-break-after: always;"></div>
+<p>Here’s what happened when I tossed the pig 20 times:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Dot Up</th>
+<th>Dot Down</th>
+<th>Trotter</th>
+<th>Razorback</th>
+<th>Snouter</th>
+<th>Leaning Jowler</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>There are a couple of ways we could think about the <strong>random variable</strong> of interest here.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Definition: Random variable
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A <strong>random variable</strong> is a numerical measurement of the outcome of a random event.</p>
+</div>
+</div>
+<p>We could define</p>
+<p><br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+</p>
+<p>Both of these definitions are valid, and will lead to the same conclusion. These are <strong>discrete</strong> random variables, as they can both only take on a countable set of possible outcomes. In contrast, <strong>continuous</strong> random variables can take on an uncountable set of possible outcomes. The type of random variable will dictate our analysis approach, as we see throughout the semester.</p>
+<p>In either case, a random variable can (should!) be defined before the data are collected. We didn’t need to see our specific data set, to know what we care about collecting, and what outcome can be used to answer our research question.</p>
+<p>Once we have the data, we’ve got an <strong>observed value</strong> of the random variable.</p>
+<p><br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+</p>
+<p>It’s this observed value that we’ll use to draw conclusions about our larger population.</p>
+<div style="page-break-after: always;"></div>
+<p>Let’s go back to my data, and add it to the dot plot. What do you notice about this plot?</p>
+<p><br>
+<br>
+<br>
+<br>
+<br>
+<br>
+</p>
+<p>What does this plot represent?</p>
+<p><br>
+<br>
+<br>
+<br>
+<br>
+<br>
+</p>
+<p>Anytime we wish to draw inferences to a larger population, we need to understand the behavior of the <strong>statistic</strong> we’re using to summarize the outcome of our random variable. Basically, we need to characterize the variability inherent to the random process, and the resulting summary statistic.</p>
+<p>The dotplot we’ve collectively created is an estimate of the underlying <strong>sampling distribution</strong> of our summary statistic.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Definition: Sampling distribution
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The <strong>sampling distribution</strong> is the probability distribution for the summary statistic. It characterizes the values the statistic can take on, and how likely it is to do so.</p>
+</div>
+</div>
+<p>The sampling distribution is what allows us to do statistical inference. Based on the variability inherent to our random process/summary statistic (i.e., the variance of the sampling distribution), we can make statements about:</p>
+<ul>
+<li><p>how unusual our observed data set is, based on what we expect to see under particular assumptions (i.e., hypothesis testing)</p></li>
+<li><p>plausible values for a population characteristic (i.e., confidence intervals)</p></li>
+</ul>
+<p>Sampling distributions depend on the distribution of the underlying population, as well as the summary statistic we’re using.</p>
+<div style="page-break-after: always;"></div>
+<p>You’ve already seen sampling distributions in STAT 218/380.</p>
+<p><br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+</p>
+<p>Based on the estimated sampling distribution we’ve just constructed, we can say</p>
+<p><br>
+<br>
+<br>
+<br>
+</p>
+<p>The statement we’ve just made attempts to draw conclusions about a <strong>parameter</strong> associated with the distribution of the larger population.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Definition: Parameter
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A <strong>parameter</strong> is a underlying numerical characteristic of a population or model. In STAT 318, we will consider parameters to be fixed, unknown constants.</p>
+</div>
+</div>
+<p><br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+</p>
+<p>Throughout the semester, we’ll be using observed data to calculate point and interval estimates of parameters and functions of parameters. We’ll also be using observed data to ask yes/no questions about parameters or functions of parameters (i.e., carry out hypothesis tests).</p>
+<div style="page-break-after: always;"></div>
+<p>Let’s consider our original question: when tossing a pig die, are the six possible outcomes are all equally likely as they are in regular (fair) six-sided dice. This is a yes/no question we can answer using hypothesis testing.</p>
+<ul>
+<li>Null hypothesis:</li>
+</ul>
+<p><br>
+<br>
+<br>
+</p>
+<ul>
+<li>Alternative hypothesis:</li>
+</ul>
+<p><br>
+<br>
+<br>
+</p>
+<p>To decide between these two competing claims, we need to see how unusual/weird/contradictory/incompatible our observed data are with the null hypothesis.</p>
+<p>Let’s consider what we’d expect to see if the outcomes are all equally likely.</p>
+<p><br>
+<br>
+<br>
+<br>
+<br>
+</p>
+<p>Again, here’s my data:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Dot Up</th>
+<th>Dot Down</th>
+<th>Trotter</th>
+<th>Razorback</th>
+<th>Snouter</th>
+<th>Leaning Jowler</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>How different is my data set from what we’d expect under the null? How could we figure this out?</p>
+<p><br>
+<br>
+<br>
+</p>
+<div style="page-break-after: always;"></div>
+<p>What else could we try?</p>
+<p><br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+</p>
+<p>But now how do we decide if this is unusual? We need the sampling distribution of</p>
+<p><br>
+<br>
+<br>
+<br>
+</p>
+<p>Most of the time this semester (all of the time?), we’ll be using approximate sampling distributions, based on underlying theory like the Central Limit Theorem. We know the CLT won’t kick in here–why?</p>
+<p><br>
+<br>
+<br>
+<br>
+<br>
+</p>
+<p>It turns out that, if our sample size is big enough</p>
+<p><br>
+<br>
+<br>
+<br>
+<br>
+</p>
+<p>and we can use the <span class="math inline">\(\chi^2\)</span>-distribution to assess how unusual my observed data are if all six outcomes really are equally likely.</p>
+<div style="page-break-after: always;"></div>
+<p>We can do this in R:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>my.pig<span class="ot">&lt;-</span><span class="fu">c</span>(<span class="dv">3</span>,<span class="dv">9</span>,<span class="dv">1</span>,<span class="dv">6</span>,<span class="dv">1</span>,<span class="dv">0</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">chisq.test</span>(my.pig,<span class="at">p=</span><span class="fu">c</span>(<span class="dv">1</span><span class="sc">/</span><span class="dv">6</span>, <span class="dv">1</span><span class="sc">/</span><span class="dv">6</span>, <span class="dv">1</span><span class="sc">/</span><span class="dv">6</span>, <span class="dv">1</span><span class="sc">/</span><span class="dv">6</span>, <span class="dv">1</span><span class="sc">/</span><span class="dv">6</span>, <span class="dv">1</span><span class="sc">/</span><span class="dv">6</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Warning in chisq.test(my.pig, p = c(1/6, 1/6, 1/6, 1/6, 1/6, 1/6)): Chi-squared
+approximation may be incorrect</code></pre>
+</div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Chi-squared test for given probabilities
+
+data:  my.pig
+X-squared = 18.4, df = 5, p-value = 0.002485</code></pre>
+</div>
+</div>
+<p>First, where is that p-value coming from?</p>
+<p><br>
+<br>
+<br>
+<br>
+</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>pval<span class="ot">&lt;-</span><span class="fu">pchisq</span>(<span class="fl">18.4</span>, <span class="at">df=</span><span class="dv">5</span>,<span class="at">lower.tail=</span><span class="cn">FALSE</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>pval</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.002484696</code></pre>
+</div>
+</div>
+<p>Second, what is that warning telling us?</p>
+<p><br>
+<br>
+<br>
+</p>
+<p>Let’s try something else:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>my.pig<span class="ot">&lt;-</span><span class="fu">c</span>(<span class="dv">3</span>,<span class="dv">9</span>,<span class="dv">1</span>,<span class="dv">6</span>,<span class="dv">1</span>,<span class="dv">0</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">chisq.test</span>(my.pig,<span class="at">p=</span><span class="fu">c</span>(<span class="dv">1</span><span class="sc">/</span><span class="dv">6</span>, <span class="dv">1</span><span class="sc">/</span><span class="dv">6</span>, <span class="dv">1</span><span class="sc">/</span><span class="dv">6</span>, <span class="dv">1</span><span class="sc">/</span><span class="dv">6</span>, <span class="dv">1</span><span class="sc">/</span><span class="dv">6</span>, <span class="dv">1</span><span class="sc">/</span><span class="dv">6</span>),<span class="at">simulate.p.value=</span><span class="cn">TRUE</span>,<span class="at">B=</span><span class="dv">1000</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Chi-squared test for given probabilities with simulated p-value (based
+    on 1000 replicates)
+
+data:  my.pig
+X-squared = 18.4, df = NA, p-value = 0.003996</code></pre>
+</div>
+</div>
+<section id="review-inference-for-one-and-two-proportions" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="review-inference-for-one-and-two-proportions"><span class="header-section-number">1.1</span> Review: Inference for One and Two Proportions</h2>
+<p>In STAT 218/380, you considered scenarios in which one or two variables were measured on each unit in population, and each variable could take on only two possible outcomes.</p>
+<p><br>
+<br>
+<br>
+<br>
+<br>
+<br>
+</p>
+<section id="inference-for-one-proportion" class="level3" data-number="1.1.1">
+<h3 data-number="1.1.1" class="anchored" data-anchor-id="inference-for-one-proportion"><span class="header-section-number">1.1.1</span> Inference for one proportion</h3>
+<p>In this situation, only one variable is measured on each unit. We’re interested in inference about <span class="math inline">\(p\)</span>, the probability of observing a success. There are assumptions we have to make for every statistical analysis method. Here, the assumptions we have to make are:</p>
+<ul>
+<li>Each unit results in success or failure</li>
+<li>The probability of success does not change from unit to unit</li>
+<li>Units are independent</li>
+</ul>
+<p>If we have a larger enough sample size, the Central Limit Theorem will hold, and we can use the CLT to get the sampling distribution of <span class="math inline">\(\hat p\)</span>, the sample proportion of successes in our observed data.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Approximate sampling distribution of <span class="math inline">\(\hat p\)</span>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If we have a large enough sample size (rule of thumb: at least 10 expected successes and 10 expected failures), the distribution of <span class="math inline">\(\hat p\)</span> will be approximately normal with mean <span class="math inline">\(p\)</span> and variance <span class="math inline">\(\frac{p(1-p)}{n}\)</span>.</p>
+<p><br>
+<br>
+<br>
+<br>
+</p>
+</div>
+</div>
+<p>This means we could use the normal distribution to construct hypothesis tests and confidence intervals about <span class="math inline">\(p\)</span>. </p>
+<p><strong>Example</strong>: In May 2021, YouGov surveyed 4839 adult UK residents and asked them whether they think aliens exist. We want to assess whether more than 25% of UK residents believe aliens do not exist. The survey found that 1403 of those surveyed do not believe aliens exist.</p>
+<p><br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+</p>
+<p>Now let’s find a confidence interval for the true proportion of UK residents that believe aliens do exist. Of the 4839 residents surveyed, 2420 said they believe in their existence (1016 respondents said they didn’t know).</p>
+<p><br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+</p>
+<div style="page-break-after: always;"></div>
+<p>We can also do this in R. For the test:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">prop.test</span>(<span class="at">x=</span><span class="dv">1403</span>,<span class="at">n=</span><span class="dv">4839</span>,<span class="at">p=</span><span class="fl">0.25</span>,<span class="at">alternative=</span><span class="st">"greater"</span>,<span class="at">correct=</span><span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    1-sample proportions test without continuity correction
+
+data:  1403 out of 4839, null probability 0.25
+X-squared = 41.161, df = 1, p-value = 7.011e-11
+alternative hypothesis: true p is greater than 0.25
+95 percent confidence interval:
+ 0.2793269 1.0000000
+sample estimates:
+        p 
+0.2899359 </code></pre>
+</div>
+</div>
+<p><br>
+<br>
+<br>
+<br>
+<br>
+</p>
+<p>For the confidence interval:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">prop.test</span>(<span class="at">x=</span><span class="dv">2420</span>,<span class="at">n=</span><span class="dv">4839</span>,<span class="at">conf.level=</span><span class="fl">0.95</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    1-sample proportions test with continuity correction
+
+data:  2420 out of 4839, null probability 0.5
+X-squared = 0, df = 1, p-value = 1
+alternative hypothesis: true p is not equal to 0.5
+95 percent confidence interval:
+ 0.4859179 0.5142886
+sample estimates:
+        p 
+0.5001033 </code></pre>
+</div>
+</div>
+<div style="page-break-after: always;"></div>
+</section>
+<section id="inference-for-the-difference-in-proportions" class="level3" data-number="1.1.2">
+<h3 data-number="1.1.2" class="anchored" data-anchor-id="inference-for-the-difference-in-proportions"><span class="header-section-number">1.1.2</span> Inference for the difference in proportions</h3>
+<p>We now move to reviewing situations in which two categorical variables are measured on each unit in the sample, and each variable has two possible values. In cases like these, one variable is typically considered the response and the other is considered explanatory. If this is the scenario, the explanatory variable may be randomly assigned or it may be merely observed. The two possible values of the explanatory variable lead to two groups, and we’re interested in comparing the population proportions that arise from these two groups. We’ll focus on the function of parameters <span class="math inline">\(p_1 - p_2\)</span>, and we’ll base our inference off the natural estimator <span class="math inline">\(\hat p_1 - \hat p_2\)</span>.</p>
+<p>As with a single proportion, there are assumptions we have to make to carry out analysis. Here, the assumptions we have to make are:</p>
+<ul>
+<li>Independence both within and between groups. This is typically accomplished by random sampling and/or random assignment.</li>
+<li>Each unit results in success or failure</li>
+<li>The probability of success does not change from unit to unit within the same group</li>
+</ul>
+<p>If we have a larger enough sample size, the Central Limit Theorem will again hold, and we can use the CLT to get the sampling distribution of <span class="math inline">\(\hat p_1 - \hat p_2\)</span>, the observed difference in sample proportions of success.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Approximate sampling distribution of <span class="math inline">\(\hat p_1 - \hat p_2\)</span>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>If we have a large enough sample size (rule of thumb: at least 10 expected successes and 10 expected failures <strong>in each group</strong>), the distribution of <span class="math inline">\(\hat p_1 - \hat p_2\)</span> will be approximately normal with mean <span class="math inline">\(p_1 - p_2\)</span> and variance</p>
+<p><span class="math display">\[
+\frac{p_1(1-p_1)}{n_1} + \frac{p_2(1-p_2)}{n_2}
+\]</span></p>
+<p><br>
+<br>
+<br>
+<br>
+<br>
+<br>
+</p>
+</div>
+</div>
+<p>Again, we can use the normal distribution to construct hypothesis tests and confidence intervals about <span class="math inline">\(p_1 - p_2\)</span>.</p>
+<div style="page-break-after: always;"></div>
+<p><strong>Example</strong>: A 2021 study in Burkina Faso randomized 450 children to either receive the malaria vaccine or a control vaccine. 89 of 292 malaria vaccine and 106 out of 147 control vaccine children contracted malaria within 12 months after the treatment. Is the malaria vaccine effective at reducing the proportion of children who contract the disease?</p>
+<p><br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+</p>
+<p>Now let’s find a confidence interval for the difference in proportion contracting malaria between vaccine recipients and control recipients.</p>
+<p><br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+</p>
+<div style="page-break-after: always;"></div>
+<p>We can also do this in R, again using <code>prop.test</code>. For the test:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">prop.test</span>(<span class="at">x=</span><span class="fu">c</span>(<span class="dv">89</span>,<span class="dv">106</span>),<span class="at">n=</span><span class="fu">c</span>(<span class="dv">292</span>,<span class="dv">147</span>),<span class="at">alternative=</span><span class="st">"less"</span>,<span class="at">correct=</span><span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    2-sample test for equality of proportions without continuity correction
+
+data:  c(89, 106) out of c(292, 147)
+X-squared = 68.634, df = 1, p-value &lt; 2.2e-16
+alternative hypothesis: less
+95 percent confidence interval:
+ -1.0000000 -0.3410281
+sample estimates:
+   prop 1    prop 2 
+0.3047945 0.7210884 </code></pre>
+</div>
+</div>
+<p><br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+</p>
+<p>For the confidence interval:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">prop.test</span>(<span class="at">x=</span><span class="fu">c</span>(<span class="dv">89</span>,<span class="dv">106</span>),<span class="at">n=</span><span class="fu">c</span>(<span class="dv">292</span>,<span class="dv">147</span>),<span class="at">conf.level=</span><span class="fl">0.99</span>,<span class="at">correct=</span><span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    2-sample test for equality of proportions without continuity correction
+
+data:  c(89, 106) out of c(292, 147)
+X-squared = 68.634, df = 1, p-value &lt; 2.2e-16
+alternative hypothesis: two.sided
+99 percent confidence interval:
+ -0.5341597 -0.2984281
+sample estimates:
+   prop 1    prop 2 
+0.3047945 0.7210884 </code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="review-inference-for-one-and-two-means" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="review-inference-for-one-and-two-means"><span class="header-section-number">1.2</span> Review: Inference for One and Two Means</h2>
+<p>The other main inference topic in STAT 218/380 involves the situation in which a quantitative (numeric) response is measured on units in the sample. In those courses, you considered situations in which a single response was collected. You also explored scenarios in which a single categorical explanatory variable with two possible values was recorded/assigned, and a numerical response was observed.</p>
+<p><br>
+<br>
+<br>
+<br>
+<br>
+</p>
+<section id="inference-for-one-mean" class="level3" data-number="1.2.1">
+<h3 data-number="1.2.1" class="anchored" data-anchor-id="inference-for-one-mean"><span class="header-section-number">1.2.1</span> Inference for one mean</h3>
+<p>In this situation, the parameter of interest is the mean (<span class="math inline">\(\mu\)</span>) of the population, and the natural estimator is the sample mean, <span class="math inline">\(\bar X\)</span>. Again, we’ll appeal to the Central Limit Theorem to get the sampling distribution of <span class="math inline">\(\bar X\)</span>.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Sampling distribution of <span class="math inline">\(\bar X\)</span> (CLT)
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Suppose we have a sample of <span class="math inline">\(n\)</span> independent observations from a population with mean <span class="math inline">\(\mu\)</span> and variance <span class="math inline">\(\sigma^2\)</span>. If <span class="math inline">\(n\)</span> is sufficiently large, <span class="math inline">\(\bar X\)</span> will be approximately normally distributed with mean <span class="math inline">\(\mu\)</span> and variance <span class="math inline">\(\frac{\sigma^2}{n}\)</span></p>
+<p><br>
+<br>
+<br>
+<br>
+</p>
+</div>
+</div>
+<p>This presents a few complications:</p>
+<p><br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+</p>
+<p>The natural fix is to use <span class="math inline">\(S^2\)</span> (the sample variance) in place of <span class="math inline">\(\sigma^2\)</span>, but then</p>
+<p><br>
+<br>
+<br>
+<br>
+</p>
+<p>Instead, we’ll use the <span class="math inline">\(t\)</span> distribution, which has heavier tails than the normal.</p>
+<p><strong>Example</strong>: The Lincoln Marathon is the 51st largest marathon in the US, and is a qualifier for the Boston Marathon. From 2003 to 2019, the average finish time was 253.25 minutes (4 hours, 13 minutes, 15 seconds). The race was not run in 2020. We want to see if the break lead to a different mean finish time in 2021. We’ll take a random sample of 50 finishers from the 2021 race. The entire 2021 data set is in <code>marathon2021.csv</code>.</p>
+<p>We’ll start by taking the sample of 50 times, and exploring the data.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>marathon<span class="ot">&lt;-</span><span class="fu">read.csv</span>(<span class="st">"marathon2021.csv"</span>,<span class="at">header=</span><span class="cn">TRUE</span>)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(marathon)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Last.Name..First.Name    Time OverAll    DIV City..State..Country AG.Time.
+1       Alex Ekesa (M38) 2:28:16       1 M30-39   Eldoret Rift Valle  2:26:55
+2     Peter Falcon (M31) 2:29:07       2 M30-39 Maple Grove, MN, USA  2:29:07
+3    Brett Rosauer (M30) 2:29:39       3 M30-39       Omaha, NE, USA  2:29:39
+4      Joel Rotich (M37) 2:30:31       4 M30-39 Minneapolis, MN, USA  2:29:54
+5 Mitchell Germann (M25) 2:32:27       5 M20-29  Fort Worth, TX, USA  2:32:27
+6        Eric Noel (M33) 2:32:53       6 M30-39     Lincoln, NE, USA  2:32:53
+  BQ.     Tmin
+1  BQ 148.2667
+2  BQ 149.1167
+3  BQ 149.6500
+4  BQ 150.5167
+5  BQ 152.4500
+6  BQ 152.8833</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>n<span class="ot">&lt;-</span><span class="dv">50</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1987263</span>)</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>mar.sample<span class="ot">&lt;-</span><span class="fu">sample</span>(marathon<span class="sc">$</span>Tmin,<span class="at">size=</span>n,<span class="at">replace=</span><span class="cn">FALSE</span>)</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(mar.sample)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 283.1667 292.6500 179.6333 300.6833 191.7500 200.8000</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(mar.sample)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 250.1187</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sd</span>(mar.sample)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 50.48515</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>mar.data<span class="ot">&lt;-</span><span class="fu">as.data.frame</span>(mar.sample)</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>times.dot<span class="ot">&lt;-</span><span class="fu">ggplot</span>(mar.data, <span class="fu">aes</span>(mar.sample)) <span class="sc">+</span> <span class="fu">geom_dotplot</span>()</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>times.dot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Section-1-Introduction_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><br>
+<br>
+</p>
+<div style="page-break-after: always;"></div>
+<p>Let’s test whether the mean time changed in 2021.</p>
+<p><br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+</p>
+<p>And find a confidence interval for the mean finishing time in 2021.</p>
+<p><br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+</p>
+<p>We can also use R to do this:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(mar.sample,<span class="at">mu=</span><span class="fl">253.25</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    One Sample t-test
+
+data:  mar.sample
+t = -0.43858, df = 49, p-value = 0.6629
+alternative hypothesis: true mean is not equal to 253.25
+95 percent confidence interval:
+ 235.7709 264.4664
+sample estimates:
+mean of x 
+ 250.1187 </code></pre>
+</div>
+</div>
+<div style="page-break-after: always;"></div>
+</section>
+<section id="inference-for-the-difference-in-means" class="level3" data-number="1.2.2">
+<h3 data-number="1.2.2" class="anchored" data-anchor-id="inference-for-the-difference-in-means"><span class="header-section-number">1.2.2</span> Inference for the difference in means</h3>
+<p>We now extend the methods for a single mean to differences in population means that come from two groups. Specifically, we’re interested in the function of parameters <span class="math inline">\(\mu_1 - \mu_2\)</span>, and we’ll base our inference off the natural estimator <span class="math inline">\(\bar X_1 - \bar X_2\)</span>.</p>
+<p>Just like with single means, we need to check conditions to determine whether we can the <span class="math inline">\(t\)</span>-distribution to construct tests and form confidence intervals for the difference in means.</p>
+<ul>
+<li>Independence–both between and within groups</li>
+<li>Check normality of each group separately (basically checking for extreme outliers)</li>
+<li>If these are both met, then the variance of <span class="math inline">\(\bar x_1 - \bar x_2\)</span> is <span class="math inline">\(\frac{\sigma_1^2}{n_1} + \frac{\sigma^2_2}{n_2}\)</span> with <span class="math inline">\(df =\)</span> really complicated (you’ll see we get non-integers in R–it’s doing the complicated calculation). We’ll use <span class="math inline">\(\min(n_1-1, n_2-1)\)</span> if we’re not using R. We won’t know <span class="math inline">\(\sigma^2_1\)</span> and <span class="math inline">\(\sigma_2^2\)</span>, so we’ll approximate the variance using <span class="math inline">\(\frac{s_1^2}{n_1} + \frac{s^2_2}{n_2}\)</span>.</li>
+</ul>
+<p><strong>Example</strong>: The data set <code>SleepStudy.csv</code> contains data on 253 students who did skills tests to measure cognitive function, completed a survey about attitude and habits, and kept a sleep diary. The data were reported in Onyper, et al.&nbsp;(2012). There are lots of different potential variables to consider. The data set includes:</p>
+<ul>
+<li>Gender: 1=male, 0=female</li>
+<li>ClassYear: Year in school, 1=first year, <span class="math inline">\(\dots\)</span>, 4=senior</li>
+<li>LarkOwl: Early riser or night owl? Lark, Neither, or Owl</li>
+<li>NumEarlyClass: Number of classes per week before 9 am</li>
+<li>EarlyClass: Indicator for any early classes</li>
+<li>GPA: Grade point average (0-4 scale)</li>
+<li>ClassesMissed: Number of classes missed in a semester</li>
+<li>CognitionZScore: Z-score on a test of cognitive skills</li>
+<li>PoorSleepQuality: Measure of sleep quality (higher values are poorer sleep)</li>
+<li>DepressionScore: Measure of degree of depression</li>
+<li>AnxietyScore: Measure of amount of anxiety</li>
+<li>StressScore: Measure of amount of stress</li>
+<li>DepressionStatus: Coded depression score: normal, moderate, or severe</li>
+<li>AnxietyStatus: Coded anxiety score: normal, moderate, or severe</li>
+<li>Stress: Coded stress score: normal or high</li>
+<li>DASScore: Combined score for depression, anxiety, and stress</li>
+<li>Happiness: Measure of degree of happiness</li>
+<li>AlcoholUse: Self-reported: Abstain, light, moderate, or heavy</li>
+<li>Drinks: Number of alcoholic drinks per week</li>
+<li>WeekdayBed: Average weekday bedtime (24.0 = midnight)</li>
+<li>WeekdayRise: Average weekday rise time (8.0 = 8 am)</li>
+<li>WeekdaySleep: Average hours of sleep on weekdays</li>
+<li>WeekendBed: Average weekend bedtime (24.0 = midnight)</li>
+<li>WeekendRise: Average weekend rise time (8.0 = 8 am)</li>
+<li>WeekendSleep: Average hours of sleep on weekends</li>
+<li>AverageSleep: Average hours of sleep for all days</li>
+<li>AllNighter: Had an all-nighter this semester? 1=yes, 0=no</li>
+</ul>
+<p>Let’s consider the variables GPA and stress (coded normal or high). We’d like to know if there is convincing evidence that those with high stress levels have a different mean GPA than those with normal stress levels.</p>
+<p><br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>sleep<span class="ot">&lt;-</span><span class="fu">read.csv</span>(<span class="st">"SleepStudy.csv"</span>,<span class="at">header=</span><span class="cn">TRUE</span>)</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="co">#Those with normal stress#</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(sleep<span class="sc">$</span>GPA[sleep<span class="sc">$</span>Stress<span class="sc">==</span><span class="st">"normal"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  2.000   3.000   3.250   3.209   3.500   4.000 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">with</span>(sleep,Stress<span class="sc">==</span><span class="st">"normal"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 197</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sd</span>(sleep<span class="sc">$</span>GPA[sleep<span class="sc">$</span>Stress<span class="sc">==</span><span class="st">"normal"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.412318</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Those with high stress#</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(sleep<span class="sc">$</span>GPA[sleep<span class="sc">$</span>Stress<span class="sc">==</span><span class="st">"high"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Min. 1st Qu.  Median    Mean 3rd Qu.    Max. 
+  2.500   3.065   3.350   3.366   3.603   4.000 </code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">with</span>(sleep,Stress<span class="sc">==</span><span class="st">"high"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 56</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sd</span>(sleep<span class="sc">$</span>GPA[sleep<span class="sc">$</span>Stress<span class="sc">==</span><span class="st">"high"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.3513277</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>dotplot<span class="ot">&lt;-</span><span class="fu">ggplot</span>(sleep, <span class="fu">aes</span>(GPA)) <span class="sc">+</span> <span class="fu">geom_dotplot</span>(<span class="fu">aes</span>(<span class="at">color=</span>Stress)) <span class="sc">+</span> <span class="fu">facet_grid</span>(<span class="sc">~</span>Stress)</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>dotplot</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stderr">
+<pre><code>Bin width defaults to 1/30 of the range of the data. Pick better value with
+`binwidth`.</code></pre>
+</div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="Section-1-Introduction_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p><br>
+<br>
+<br>
+<br>
+<br>
+<br>
+</p>
+<div style="page-break-after: always;"></div>
+<p>In R, we can carry out this test very easily:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(GPA<span class="sc">~</span>Stress,<span class="at">data=</span>sleep)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Welch Two Sample t-test
+
+data:  GPA by Stress
+t = 2.8397, df = 102.11, p-value = 0.005451
+alternative hypothesis: true difference in means between group high and group normal is not equal to 0
+95 percent confidence interval:
+ 0.04741781 0.26711265
+sample estimates:
+  mean in group high mean in group normal 
+            3.366250             3.208985 </code></pre>
+</div>
+</div>
+<p>We can also use the <code>subset</code> function to restrict our attention to a specific value of another variable. For example, suppose we want to determine whether average hours of weekday sleep (WeekdaySleep) differs between those who have at least one early class and those who do not (EarlyClass; 0=no; 1=yes). However, we want to restrict our attention only to those who consider themselves Night Owls (LarkOwl=Owl). We could do this with:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>sleep2<span class="ot">&lt;-</span><span class="fu">subset</span>(sleep,LarkOwl<span class="sc">==</span><span class="st">'Owl'</span>)</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(sleep2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>   Gender ClassYear LarkOwl NumEarlyClass EarlyClass  GPA ClassesMissed
+3       0         4     Owl             0          0 2.97            12
+5       0         4     Owl             0          0 3.20             4
+20      1         3     Owl             3          1 2.80            20
+26      1         2     Owl             0          0 3.07            20
+27      1         2     Owl             4          1 3.00            10
+46      1         3     Owl             0          0 3.50             2
+   CognitionZscore PoorSleepQuality DepressionScore AnxietyScore StressScore
+3             0.38               18              18           18           9
+5             1.22                9               7           25          14
+20           -0.57               15               6            5          10
+26           -0.62                9              23            5          16
+27            0.16                5              14           13          14
+46            0.47                6               9            5          19
+   DepressionStatus AnxietyStatus Stress DASScore Happiness AlcoholUse Drinks
+3          moderate        severe normal       45        17      Light      3
+5            normal        severe normal       46        15   Moderate      4
+20           normal        normal normal       21        19   Moderate      7
+26           severe        normal   high       44        24    Abstain      0
+27         moderate      moderate normal       41        28   Moderate      8
+46           normal        normal   high       33        24   Moderate      9
+   WeekdayBed WeekdayRise WeekdaySleep WeekendBed WeekendRise WeekendSleep
+3       27.44        6.55         3.00      28.00       12.59        10.09
+5       25.90        8.67         6.09      23.75        9.50         7.00
+20      25.25        8.12         7.20      25.67       10.50         8.00
+26      24.70       11.02        10.32      27.50       12.25         8.75
+27      24.40        7.95         8.45      24.00       11.75         9.50
+46      24.95        8.86         7.97      27.00       11.63         9.13
+   AverageSleep AllNighter
+3          5.02          0
+5          6.35          0
+20         7.43          0
+26         9.87          0
+27         8.75          0
+46         8.30          0</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(WeekdaySleep<span class="sc">~</span>EarlyClass, <span class="at">data=</span>sleep2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+    Welch Two Sample t-test
+
+data:  WeekdaySleep by EarlyClass
+t = 0.79051, df = 30.009, p-value = 0.4354
+alternative hypothesis: true difference in means between group 0 and group 1 is not equal to 0
+95 percent confidence interval:
+ -0.5768755  1.3055071
+sample estimates:
+mean in group 0 mean in group 1 
+       7.986316        7.622000 </code></pre>
+</div>
+</div>
+<div style="page-break-after: always;"></div>
+<p><strong>Example</strong>: In a Stroop test, words of color are shown printed in a color that does not correspond to the word. For example, BLUE is written in orange letters. Subjects are asked to say the color of the letters, not the word. A researcher is interested in whether listening to music affects the time it takes people to complete a Stroop test. The researcher had 38 subjects take the test while listening to music and then again without music (the order was randomly determined). The results, time in seconds for 25 words, are the file <code>StroopMusic.csv</code>.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a>stroop<span class="ot">&lt;-</span><span class="fu">read.csv</span>(<span class="st">"StroopMusic.csv"</span>,<span class="at">header=</span><span class="cn">TRUE</span>)</span>
+<span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(stroop)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>  NoMusic  Music
+1  23.456 23.254
+2  30.008 23.023
+3  18.976 18.671
+4  17.160 14.829
+5  21.378 22.208
+6  26.136 23.305</code></pre>
+</div>
+</div>
+<p>What’s different here? How should we proceed?</p>
 
 
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

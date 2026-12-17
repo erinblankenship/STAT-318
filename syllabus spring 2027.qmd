@@ -1,0 +1,150 @@
+---
+project:
+  output-dir: docs
+  
+format: 
+  html: default
+  pdf:   
+    header-includes:
+        - \usepackage{float}
+        - \floatplacement{table}{H}  
+    fontsize: 11pt
+    geometry: 
+      - top=20mm
+      - left=15mm
+      - right=10mm
+---
+
+# **STAT 318: Introduction to Statistics II**
+
+**Instructor:** Dr. Erin Blankenship (she/her)
+
+**email:** `erin.blankenship@unl.edu`
+
+**Lecture:** 10:00-10:50 Monday/Wednesday/Friday, 11 Gwendolyn A. Newkirk Human Science Building
+
+**Office Hours:** Tuesdays, 9:30-10:30 am; Wednesdays, 2-3 pm; or by appointment; 343B Hardin Hall, North Wing
+
+**Required Materials:** No book is required. We'll be carrying out analyses using R/RStudio. A link to download this free software is in Canvas. Make sure to download RStudio (not RStudio Server).
+
+**Prerequisites:** STAT 218, STAT 380, or equivalent
+
+**Course Description:** Tests for means/proportions of two independent groups, analysis of variance for completely randomized design, contingency table analysis, correlation, single and multiple linear regression, logistic regression.
+
+**Course Goals:**
+
+- Be able to make basic statistical inferences from a data set
+
+- Be able to fit and interpret a simple linear regression model
+
+- Be able to fit and interpret a multiple linear regression model
+
+- Be able to fit and interpret a one-way ANOVA model
+
+- Be able to fit and interpret a two-way ANOVA model
+
+- Use advanced statistical methods to compare proportions
+
+**Course Expectations:** In this course, you are expected to have professional behavior. You are expected to attend all class meetings, be curious, ask questions, seek opportunities to learn, and be open and responsive to constructive feedback. In addition:
+
+- Be an active participant--statistics is not a spectator sport!
+
+- Be committed, take your work seriously
+
+- Engage with the in-class activities and labs
+
+- Help others--if you understand the material being discussed, practice your mentoring skills. This does not means sharing answers, but instead helping others understand the concepts.
+
+- Complete any assigned readings.
+
+\newpage
+
+**Grading:**
+
+| Assignment(s) | Contribution to Final Grade |
+|---------------|-----------------------------|
+| Homework      | 25%                         |
+| Exam 1        | 25%                         |
+| Exam 2        | 25%                         |
+| Final Project | 25%                         |
+
+**Grading Scale:**
+
+| Grade | Final Percentage Range |
+|-------|------------------------|
+| A     | 94.0-100               |
+| A-    | 90.0-93.99             |
+| B+    | 88.0-89.99             |
+| B     | 84.0-87.99             |
+| B-    | 80.0-83.99             |
+| C+    | 78.0-79.99             |
+| C     | 74.0-77.99             |
+| C-    | 70.0-73.99             |
+| D+    | 68.0-69.99             |
+| D     | 64.0-67.99             |
+| D-    | 60.0-63.99             |
+| F     | \<60.0                 |
+
+**Homework:** Approximately 8-10 homework assignments will be made over the course of the semester. The only way to learn statistics is to practice working problems, and homework is therefore an essential part of the course. Bear in mind that homework is for your benefit, not the instructor's.
+
+Homework will be submitted through Canvas. It must be submitted as a single pdf (not multiple files; R code may be submitted as a separate file), and any scans must be high quality. If I cannot read it, it will not be graded. Homework will be graded partially on completeness and partially on accuracy.
+
+**Exams:** Two exams will be given during the course of the semester, tentatively scheduled on the dates in the course outline. The exams will evaluate your understanding of the material, as well as your ability to synthesize and transfer that knowledge to other scenarios and situations; questions will assess conceptual understanding as opposed to mere memorization. You will be permitted one side of an $8\frac{1}{2} \times 11"$ page for the first test and two sides for the second test.
+
+**Final Project:** A final group project will take the place of a final exam. The project will include a presentation during the last week of class. This project will give you the opportunity to demonstrate your mastery of concepts from class by analyzing real data sets. You will pose research questions, identify data that addresses those questions, carry out appropriate analyses, and present your results.
+
+**Instructional Continuity:** If in-person classes are canceled, you will be notified of the instructional continuity plan for this class through Canvas.
+
+\newpage
+
+**Recording of class-related activity:** I invite all of you to join me in actively creating and contributing to a positive, productive, and respectful classroom culture. Each student contributes to an environment that shapes the learning process. Any work and/or communication that you are privy to as a member of this course should be treated as the intellectual property of the speaker/creator, and is not to be shared outside the context of this course.
+
+Students may not make or distribute screen captures, audio/video recordings of, or livestream, any class-related activity, including lectures and presentations, without express prior written consent from me or an approved accommodation from Services for Students with Disabilities. If you have (or think you may have) a disability such that you need to record or tape class-related activities, you should contact Services for Students with Disabilities. If you have an accommodation to record class-related activities, those recordings may not be shared with any other student, whether in this course or not, or with any other person or on any other platform.
+
+**AI and Explainability Policy:** (adapted from Dr. Vanderplas)
+
+- Any use of generative AI must be disclosed in an appendix to your submission - this includes brainstorming, editing, using AI as spell-check/grammar-check, and so on. You must document the following:
+
+  - the version of the generative AI used
+
+  - the full sequence of prompts and responses
+
+  - any additional inputs you provided to the AI system
+
+  - a “diff” between the AI responses and your submission, showing exactly what was generated by the AI system and what you changed.
+
+It may be useful to leverage AI tools to ensure that your work conforms to grammar and style guidelines, but I very highly discourage the use of generative AI for content or code (I've seen it generate incorrect code too many times).
+
+- You must be able to explain any work you turn in, including code. If you cannot explain the logic behind your approach as well as how it works in practice, then you will not receive credit for your submission.
+
+\newpage
+
+**Department Grade Appeal Policy:** The Department of Statistics [grade appeal policy](https://statistics.unl.edu/department-policies-grade-appeals-academic-integrity/)
+
+**Academic Integrity:** You are encouraged to work together on problems and exercises, but the work you turn in must be your own (unless the assignment specifically states otherwise). Work on exams must be your own. University policy will be followed in cases of academic dishonesty: In cases where an instructor finds that a student has committed any act of academic dishonesty, the instructor may in the exercise of his or her professional judgment impose an academic sanction as severe as giving the student a failing grade in the course. Before imposing an academic sanction the instructor shall first attempt to discuss the matter with the student. If deemed necessary by either the instructor or the student, the matter may be brought to the attention of the student's major advisor, the instructor's department chairperson or head, or the dean of the college in which the student is enrolled. For additional details see [the department policy.](https://statistics.unl.edu/department-policies-grade-appeals-academic-integrity/)
+
+**Services for Students with Disabilities:** The University strives to make all learning experiences as accessible as possible. If you anticipate or experience barriers based on your disability (including mental health, chronic or temporary medical conditions), please let your instructor know immediately so that you can discuss options privately. To establish reasonable accommodations, your instructor may request that you register with Services for Students with Disabilities. If you are eligible for services and register with the office, make arrangements with your instructor as soon as possible to discuss your accommodations so they can be implemented in a timely manner. SSD is located in 117 Louise Pound Hall and can be reached at 402-472-3787.
+
+**University Policies:** All [university-wide course policies.](https://executivevc.unl.edu/academic-excellence/teaching-resources/course-policies/)
+
+[***TENTATIVE***]{.underline} **Course Outline**
+
+| Week | Dates | Notes | Topics |
+|-------------|-------------|-------------|---------------------------------|
+| 1 | 11 - 15 January |  | Logic of inference; review of STAT 218/380 |
+| 2 | 18-22 January | No class on 1/18 | Review of 2-sample comparisons  |
+| 3 | 25-29 January |  | Simple linear regression: introduction and review |
+| 4 | 1-5 February |  | Multiple linear regression |
+| 5 | 8-12 February |  | Multiple linear regression |
+| 6 | 15-19 February |  | Catch up; Review and **Exam 1** |
+| 7 | 22-26 February |  | One-way ANOVA |
+| 8 | 1-5 March |  | One-way ANOVA |
+| 9 | 8-12 March | | Two-way ANOVA |
+| 10 | 15-19 March | No class | Spring Break |
+| 11 | 22-26 March |  | Two-way ANOVA; RCBDs |
+| 12 | 29 March - 2 April |  | Catch up; Review and **Exam 2** |
+| 13 | 5-9 April |  | Categorical response: 2-way tables; RR \& OR |
+| 14 | 12-16 April |  | Logistic regression |
+| 15 | 19-23 April |  | Logistic regression |
+| 16 | 26-30 April |  |  **Final project presentations** |
+| Finals Week | 3-7 May |  | No final exam; |
